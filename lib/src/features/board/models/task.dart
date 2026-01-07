@@ -79,6 +79,7 @@ class Task extends Equatable {
     required this.createdAt,
     this.description,
     this.dueDate,
+    this.fieldValues,
   });
 
   final String id;
@@ -87,6 +88,7 @@ class Task extends Equatable {
   final TaskStatus status;
   final DateTime createdAt;
   final DateTime? dueDate;
+  final Map<String, dynamic>? fieldValues;
 
   factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
@@ -97,9 +99,12 @@ class Task extends Equatable {
       createdAt: json['createdAt'] != null
           ? DateTime.parse(json['createdAt'])
           : DateTime.now(),
-      dueDate: json['dueDate'] != null
-          ? DateTime.parse(json['dueDate'])
-          : null,
+      dueDate: json['dueDate'] != null ? DateTime.parse(json['dueDate']) : null,
+      fieldValues: json['fieldValues'] is Map<String, dynamic>
+          ? json['fieldValues'] as Map<String, dynamic>
+          : (json['fieldValues'] is Map
+                ? Map<String, dynamic>.from(json['fieldValues'] as Map)
+                : null),
     );
   }
 
@@ -119,6 +124,7 @@ class Task extends Equatable {
     TaskStatus? status,
     DateTime? createdAt,
     DateTime? dueDate,
+    Map<String, dynamic>? fieldValues,
   }) {
     return Task(
       id: id ?? this.id,
@@ -127,6 +133,7 @@ class Task extends Equatable {
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,
       dueDate: dueDate ?? this.dueDate,
+      fieldValues: fieldValues ?? this.fieldValues,
     );
   }
 
@@ -138,6 +145,6 @@ class Task extends Equatable {
     status,
     createdAt,
     dueDate,
+    fieldValues,
   ];
 }
-

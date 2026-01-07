@@ -14,9 +14,7 @@ class TaskApiService {
 
   Future<List<Task>> fetchAllTasks() async {
     try {
-      final response = await httpClient.get(
-        Uri.parse('$baseUrl/tasks'),
-      );
+      final response = await httpClient.get(Uri.parse('$baseUrl/tasks'));
 
       if (response.statusCode == 200) {
         final List<dynamic> data = jsonDecode(response.body);
@@ -65,6 +63,7 @@ class TaskApiService {
     String? description,
     String? status,
     DateTime? dueDate,
+    Map<String, Object?>? fieldValues,
   }) async {
     try {
       final payload = {
@@ -72,6 +71,13 @@ class TaskApiService {
         if (description != null) 'description': description,
         if (status != null) 'status': status,
         if (dueDate != null) 'dueDate': dueDate.toIso8601String(),
+        if (fieldValues != null)
+          'fieldValues': fieldValues.map((key, value) {
+            if (value is DateTime) {
+              return MapEntry(key, value.toIso8601String());
+            }
+            return MapEntry(key, value);
+          }),
       };
 
       final response = await httpClient.patch(
